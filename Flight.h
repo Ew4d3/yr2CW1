@@ -13,9 +13,9 @@ class Flight{ //same as booking.h
 
 
     private:  //priv vars
-    std::string code_;
-    std::string destination_;
-    int durationMins_;
+        std::string code_;
+        std::string destination_;
+        int durationMins_;
 
 
 };
