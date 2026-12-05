@@ -13,8 +13,8 @@ using namespace std;
     //5 - mins enclosed in brackets + end w colon
 
 //print all flights on date followed by total
-void ItineraryGenerator::printFlightsOnDate(const string& date, const vector<Booking>& bookings, ostream& out) 
-    const {out << "  Date " << date << ":\n"; //req 2 - print date w 2 spaces 
+void ItineraryGenerator::printFlightsOnDate(const string& date, const vector<Booking>& bookings, ostream& out) const {
+    out << "  Date " << date << ":\n"; //req 2 - print date w 2 spaces 
 
     for (size_t i = 0; i < bookings.size(); ++i) { //loop through bookings vector
         const Booking& booking = bookings[i]; 
@@ -26,7 +26,7 @@ void ItineraryGenerator::printFlightsOnDate(const string& date, const vector<Boo
             continue;
         }
 
-        //following adheres to formatting reqs , prints w propa formatting 4 spaces, mins in brace etc
+        //following adheres to formatting reqs , prints w proper formatting 4 spaces, mins in brace etc
         out << "    " << flight->second.getCode() << " " 
             << flight->second.getDestination() << " (" << flight->second.getDuration() << " mins): " //req 5
             << booking.getSeatClass() << "\n"; 
@@ -105,8 +105,6 @@ bool ItineraryGenerator::processRequests(const string& filename, ostream& out) c
             printFlightsOnDate(date, flightsOnDate, out); //prints "Total Flights: 0" if empty
     
         }
-
-
 
         else { //no date, print full itinerary
             size_t overall = 0;  //if date empty 
